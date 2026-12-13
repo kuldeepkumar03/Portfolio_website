@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" fill="none">
+<rect width="960" height="360" rx="18" fill="#141820"/>
+<text x="40" y="48" fill="#8b95a5" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">MLTE · PROMPT ENHANCEMENT RESEARCH</text>
+<g font-family="Arial,sans-serif">
+<rect x="40" y="112" width="150" height="152" rx="14" fill="#1b2230" stroke="#364256"/>
+<text x="115" y="148" text-anchor="middle" fill="#aab5c6" font-size="14">INPUT DATA</text>
+<rect x="61" y="170" width="108" height="58" rx="8" fill="#242d3c"/><text x="115" y="195" text-anchor="middle" fill="#d7deea" font-size="12">“A quiet</text><text x="115" y="213" text-anchor="middle" fill="#d7deea" font-size="12">forest”</text>
+<path d="M196 188h26m-8-8 8 8-8 8" stroke="#66758c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="232" y="112" width="150" height="152" rx="14" fill="#1b2230" stroke="#364256"/>
+<text x="307" y="148" text-anchor="middle" fill="#aab5c6" font-size="14">PREPROCESSING</text>
+<circle cx="278" cy="194" r="5" fill="#3b9eff"/><path d="M292 194h57" stroke="#45546a" stroke-width="2"/><circle cx="360" cy="194" r="5" fill="#3b9eff"/>
+<text x="307" y="224" text-anchor="middle" fill="#78869a" font-size="12">clean · normalize</text>
+<path d="M388 188h26m-8-8 8 8-8 8" stroke="#66758c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="424" y="112" width="166" height="152" rx="14" fill="#1b2230" stroke="#3b9eff"/>
+<text x="507" y="148" text-anchor="middle" fill="#75bdff" font-size="14">UPGRADED PROMPT</text>
+<text x="507" y="185" text-anchor="middle" fill="#d7deea" font-size="12">Detailed scene,</text><text x="507" y="204" text-anchor="middle" fill="#d7deea" font-size="12">lighting &amp; style</text>
+<path d="M596 188h26m-8-8 8 8-8 8" stroke="#66758c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="632" y="112" width="144" height="152" rx="14" fill="#1b2230" stroke="#364256"/>
+<text x="704" y="148" text-anchor="middle" fill="#aab5c6" font-size="14">TEXT-TO-IMAGE</text>
+<rect x="670" y="171" width="68" height="58" rx="8" fill="#222c3a"/><path d="M679 218l16-18 12 11 10-10 13 17" stroke="#34d399" stroke-width="2"/><circle cx="722" cy="182" r="4" fill="#fbbf24"/>
+<path d="M782 188h26m-8-8 8 8-8 8" stroke="#66758c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="818" y="112" width="102" height="152" rx="14" fill="#15251f" stroke="#34d399"/>
+<text x="869" y="148" text-anchor="middle" fill="#6ee7b7" font-size="12">IMPROVED</text><text x="869" y="165" text-anchor="middle" fill="#6ee7b7" font-size="12">IMAGE</text>
+<rect x="838" y="181" width="62" height="52" rx="7" fill="#24372f"/><circle cx="886" cy="191" r="5" fill="#fbbf24"/><path d="M842 224l17-20 12 12 8-8 17 16" stroke="#6ee7b7" stroke-width="2"/>
+</g>
+<text x="480" y="318" text-anchor="middle" fill="#66758c" font-family="Arial,sans-serif" font-size="13">Multilingual text enhancement for richer image-generation results</text>
+</svg>
