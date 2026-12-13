@@ -16,12 +16,12 @@ const KONAMI = [
 ];
 
 const DEFAULT_FORTUNES = [
-  'The best model is the one that ships.',
-  'Your validation set is watching. Always.',
-  'Feature engineering is 80% of the job. The other 80% is debugging.',
-  'If it works in Jupyter, it might work in prod. Might.',
-  'Gradient descent: slowly getting less wrong since 1950.',
-  'Overfitting is just confidence before the test set humbles you.',
+  "The model achieved 99% accuracy. Unfortunately, the remaining 1% is your entire business.",
+  "I don't have trust issues. I have data leakage issues.",
+  "The only thing scaling faster than our model is our AWS bill.",
+  "My hyperparameters are tuned. My life parameters are not.",
+  "I optimized the algorithm. Nobody optimized the requirements.",
+  "The model is production-ready. The production environment disagrees."
 ];
 
 const LOCKED_DENIALS = [
@@ -60,7 +60,7 @@ function buildCommands(ctx) {
         'Available commands:',
         '  help          — show this message',
         '  whoami        — who runs this pipeline',
-        '  predict <pin> [kg] — EDD inference demo',
+        '  predict <pincode> — EDD inference demo',
         '  explain       — SHAP-style feature breakdown',
         '  status        — production model health',
         '  train         — watch a fake training run',
@@ -99,18 +99,9 @@ function buildCommands(ctx) {
 
     async predict(args) {
       const pincode = args[0] || '400001';
-      const weightArg = args[1];
 
       if (!/^\d{6}$/.test(pincode)) {
-        return 'Invalid pincode. Usage: predict <6-digit-pin> [weight_kg]\nExample: predict 400001 1.2';
-      }
-
-      const weight = weightArg
-        ? Number.parseFloat(weightArg).toFixed(1)
-        : (0.4 + Math.random() * 4.5).toFixed(1);
-
-      if (weightArg && Number.isNaN(Number.parseFloat(weightArg))) {
-        return 'Weight must be a number in kg. Example: predict 400001 1.2';
+        return 'Invalid pincode. Usage: predict <6-digit-pin>\nExample: predict 400001';
       }
 
       const zoneMap = {
@@ -151,16 +142,15 @@ function buildCommands(ctx) {
         { name: 'courier_tat', value: 0.24 + Math.random() * 0.12 },
         { name: 'zone_density', value: 0.14 + Math.random() * 0.14 },
         { name: 'pincode_rto_rate', value: -(0.06 + Math.random() * 0.14) },
-        { name: 'shipment_weight', value: 0.03 + (Number(weight) / 12) },
         { name: 'pickup_hour', value: 0.02 + Math.random() * 0.06 },
       ].sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
 
-      ctx.appendLine(`POST /v1/edd/infer  pincode=${pincode}  weight=${weight}kg`, 'dim');
+      ctx.appendLine(`POST /v1/edd/infer  pincode=${pincode}`, 'dim');
       ctx.appendLine('Fetching feature vector from store...', 'dim');
       await ctx.sleep(160);
-      ctx.appendLine('Running xgboost_ensemble_v3 (n_estimators=12)...', 'dim');
+      ctx.appendLine('Running LightGBM delivery prediction model...', 'dim');
       await ctx.sleep(240);
-      ctx.appendLine('Applying LightGBM buffer layer...', 'dim');
+      ctx.appendLine('Routing estimate through delivery engine...', 'dim');
       await ctx.sleep(140);
 
       ctx.appendLine('─'.repeat(44), 'dim');
@@ -182,7 +172,7 @@ function buildCommands(ctx) {
       });
 
       ctx.appendLine(
-        `latency ${(7 + Math.random() * 8).toFixed(1)}ms  |  model xgboost_ensemble_v3  |  status OK`,
+        `model LightGBM delivery prediction  |  status OK`,
         'success',
       );
     },
@@ -193,7 +183,7 @@ function buildCommands(ctx) {
         '  courier_tat        +0.31  ████████████',
         '  zone_density       +0.22  █████████',
         '  historical_rto     -0.18  ███████',
-        '  shipment_weight    +0.09  ████',
+        '  pincode_rto_rate   -0.12  ████',
         '  pickup_hour        +0.06  ██',
         '',
         'Base value: 3.2 days → output: 2.8 days',
@@ -205,11 +195,9 @@ function buildCommands(ctx) {
       return [
         'Model health check:',
         '  uptime             99.97%',
-        '  latency p99        12ms',
-        '  drift score        0.04  ✓',
         `  daily predictions  ${count}`,
-        '  last retrain       3 days ago',
-        '  GPU envy           moderate',
+        '  refresh frequency  twice monthly',
+        '  model              LightGBM delivery prediction',
       ].join('\n');
     },
 
@@ -231,7 +219,7 @@ function buildCommands(ctx) {
         'total 48',
         'drwxr-xr-x  deploy_model.py',
         'drwxr-xr-x  feature_store/',
-        'drwxr-xr-x  models/xgboost_ensemble_v3/',
+        'drwxr-xr-x  models/lightgbm_delivery/',
         '-rw-r--r--  resume.pdf',
         '-rw-r--r--  secrets.env   ← nice try',
         '-rw-r--r--  coffee.log',
@@ -244,7 +232,7 @@ function buildCommands(ctx) {
       if (file.includes('resume')) {
         return [
           'Kuldeep Kumar — Junior Data Scientist',
-          'Stack: Python · XGBoost · PySpark · FastAPI · AWS',
+          'Stack: Python · Machine Learning · Artificial Intelligence · Data Science · FastAPI ',
           'Currently shipping ML at 20–30K predictions/day.',
           '→ Full version: resume.pdf',
         ].join('\n');
@@ -401,7 +389,7 @@ function buildCommands(ctx) {
       return [
         'Initiating hire sequence...',
         'Checking availability... ✓',
-        'Stack match: Python, XGBoost, Production ML ✓',
+        'Stack match: Python, Artificial Intelligence, Data Science, FastAPI, Production ML ✓',
         'Culture fit: ships code, not slides ✓',
         '',
         '→ deepkul2002@gmail.com',
@@ -914,9 +902,9 @@ export function initEasterEgg(portfolioData) {
 
   filename?.addEventListener('click', (e) => {
     e.stopPropagation();
-    appendLine('inference_pipeline.py — production EDD serving', 'accent');
+    appendLine('delivery_prediction.py — production EDD serving', 'accent');
     if (!unlocked) appendLine('(unlock debug mode to run commands)', 'dim');
-    else showToast('inference_pipeline.py');
+    else showToast('delivery_prediction.py');
   });
 
   document.addEventListener('keydown', (e) => {
