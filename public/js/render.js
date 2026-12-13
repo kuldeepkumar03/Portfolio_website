@@ -314,20 +314,6 @@ export function renderProjects(data) {
           ${proj.flow ? flowHtml(proj.flow) : ''}
           ${metrics}
           ${chips(proj.tech)}
-        </div>
-        <template class="project-card__template">
-          <header class="project-modal__header">
-            <div class="project-modal__head">
-              ${badge ? `<span class="badge ${badge.class}">${badge.label}</span>` : ''}
-              ${proj.category && !badge ? `<span class="project-card__category">${esc(proj.category)}</span>` : ''}
-            </div>
-            <h2 class="project-modal__title" id="projectModalTitle">${esc(proj.name)}</h2>
-          </header>
-          ${proj.image ? `<div class="case__visual"><img src="${esc(proj.image)}" alt="${esc(proj.imageAlt || proj.name)}" width="640" height="260"></div>` : ''}
-          <p class="case__desc">${esc(proj.description)}</p>
-          ${proj.flow ? flowHtml(proj.flow) : ''}
-          ${metrics}
-          ${chips(proj.tech)}
         </template>
       </article>
     `;
